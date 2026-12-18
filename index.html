@@ -797,7 +797,43 @@ function loadState(){
     return s;
   } catch (e) { return null; }
 }
+function migrateOldState(s){
+  /* v2 stored only per-date schedules (no weekly templates).
+     - the untouched auto sample (old low routine times) -> replace with the new weekly low sample
+     - any customised v2 timetable -> promote each saved day's items to that weekday's template */
+  var OLD_LOW = {
+    '국어 낱말 & 받아쓰기': '09:00-09:40', '수학 문제집 p12~15': '09:50-10:30',
+    '영어 파닉스 & 단어': '10:50-11:20', '책 읽고 독서록 쓰기': '13:00-13:40',
+    '오늘 배운 것 복습': '15:00-15:30', '줄넘기 & 스트레칭': '19:00-19:30'
+  };
+  var keys = Object.keys(s.schedules || {});
+  var items = [];
+  keys.forEach(function(k){ if (Array.isArray(s.schedules[k])) items = items.concat(s.schedules[k]); });
+  var isAutoSample = items.length > 0 && items.length <= 6 && items.every(function(it){
+    return OLD_LOW[it.title] && OLD_LOW[it.title] === (it.start + '-' + it.end);
+  });
+  if (isAutoSample || items.length === 0) {
+    fillTemplates(s, SAMPLE_DEFS.low);
+  } else {
+    s.templates = emptyTemplates();
+    keys.forEach(function(k){
+      var arr = s.schedules[k];
+      if (!Array.isArray(arr) || !arr.length) return;
+      var dow = String(parseKey(k).getDay());
+      if (!s.templates[dow].length) {
+        s.templates[dow] = arr.map(function(it){ return { id: uid(), title: it.title, start: it.start, end: it.end }; });
+      }
+    });
+  }
+  s.schedules = {};
+  s.skipped = {};
+  s.templateSince = dateKey(TODAY);
+  s.ui = s.ui || {};
+  s.ui.seenSample = true;
+}
 function normalizeState(s){
+  var wasOld = s.version !== STATE_VER;
+  if (wasOld) migrateOldState(s);
   s.version = STATE_VER;
   if (!s.templates || typeof s.templates !== 'object') s.templates = emptyTemplates();
   var base = emptyTemplates();
