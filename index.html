@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="초등 겨울방학 자기주도학습 시간표 — 로그인 없이 무료로 쓰는 방학 공부 계획표. 요일별 시간표, 매일 체크, 실천 달력, A4 인쇄·PDF 저장까지.">
+<meta name="description" content="초등 겨울방학 자기주도학습 시간표 — 로그인 없이 무료로 쓰는 방학 공부 계획표. 기본 시간표(매주 반복 그리드), 오늘의 공부 체크, 실천 달력, 주간 시간표·일주일 체크리스트 A4 인쇄·PDF 저장까지.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>초등 겨울방학 시간표 | 자기주도 학습 계획표</title>
@@ -16,6 +16,7 @@
   --green:#2D5A3D; --green-deep:#234832; --green-50:#EEF4EF; --green-100:#DDEBE1; --green-200:#BFD6C6;
   --amber:#C98A1F; --amber-bg:#FBF3E2; --amber-txt:#8A5D12;
   --track:#EDEBE7;
+  --cream:#F6F3ED; --cream-line:#EAE5DB;
   --shadow:0 1px 2px rgba(20,24,28,.03);
   --shadow-lg:0 14px 34px rgba(20,24,28,.16);
   --font:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','맑은 고딕',sans-serif;
@@ -32,8 +33,14 @@ button{ font-family:inherit; }
 
 #app{ max-width:480px; margin:0 auto; padding: 0 16px 40px; }
 
+/* ---------- top 3-tab navigation ---------- */
+.tab-nav{ display:flex; align-items:stretch; border-bottom:1px solid #E7E4DE; margin:0 0 2px; }
+.tab-btn{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; padding:13px 0 11px; font-size:14px; font-weight:700; color:#8B9197; letter-spacing:-.2px; cursor:pointer; white-space:nowrap; transition:color .15s, border-color .15s; }
+.tab-btn:active{ color:var(--ink); }
+.tab-btn.active{ color:var(--ink); font-weight:800; border-bottom:2px solid #2D5A3D; }
+
 /* ---------- top bar: date + small outline icon buttons ---------- */
-.appbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:18px 0 12px; }
+.appbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 0 10px; }
 .date-pick{ position:relative; display:inline-flex; align-items:center; min-width:0; cursor:pointer; }
 #dateLabel{ font-size:19px; font-weight:800; color:var(--ink); letter-spacing:-.5px; line-height:1.25; white-space:nowrap; }
 #dateInput{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; border:none; padding:0; }
@@ -53,7 +60,7 @@ button{ font-family:inherit; }
 .wd-pill.active .wd-name, .wd-pill.active .wd-num{ color:#fff; }
 
 /* ---------- practice rate (no box border) ---------- */
-.summary{ padding:18px 2px 14px; }
+.summary{ padding:16px 2px 12px; }
 .summary-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
 .summary-left{ min-width:0; }
 .s-label{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.2; display:flex; align-items:center; gap:6px; }
@@ -101,7 +108,42 @@ button{ font-family:inherit; }
 .btn.text{ background:transparent; color:var(--faint); font-size:12.5px; padding:8px; }
 .btn.small{ padding:7px 11px; font-size:12px; border-radius:10px; white-space:nowrap; }
 
+/* ---------- 기본 시간표 탭 ---------- */
+#viewTemplate{ background:var(--cream); margin:0 -16px; padding:14px 16px 18px; }
+.tpl-card{ background:#fff; border:1px solid var(--cream-line); border-radius:18px; padding:17px 14px 15px; box-shadow:var(--shadow); }
+.tpl-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.tpl-head h2{ font-size:20px; font-weight:800; color:var(--ink); margin:0; letter-spacing:-.6px; line-height:1.25; }
+.tpl-sub{ font-size:12px; font-weight:600; color:var(--muted); margin-top:4px; letter-spacing:-.1px; }
+.tpl-add{ flex:none; background:#2D5A3D; color:#fff; border:none; border-radius:10px; padding:10px 13px; font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 4px 12px rgba(45,90,61,.2); transition:transform .1s, background .15s; }
+.tpl-add:active{ transform:scale(.97); background:var(--green-deep); }
+.tpl-guide{ font-size:12px; font-weight:600; color:#6E767D; margin:14px 0 12px; line-height:1.5; letter-spacing:-.1px; }
+.tpl-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.tpl-act{ border:1px solid #D9DCE0; background:#fff; border-radius:12px; padding:11px 4px; font-size:11.5px; font-weight:800; color:var(--ink); cursor:pointer; white-space:nowrap; letter-spacing:-.3px; transition:background .15s, border-color .15s; }
+.tpl-act:active{ background:#F6F4EF; border-color:var(--green-200); }
+.tpl-empty{ background:#FBF7EF; border:1px dashed #DAD2C4; color:#7A6A52; font-size:12px; font-weight:700; border-radius:10px; padding:10px 12px; margin-bottom:10px; text-align:center; line-height:1.55; }
+
+/* timetable grid */
+.tt-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid #E4E1DA; border-radius:12px; background:#fff; position:relative; scrollbar-width:thin; }
+.tt-grid{ display:grid; grid-template-columns:42px repeat(7, minmax(76px, 1fr)); min-width:574px; }
+.tt-corner,.tt-dayhead{ background:#F4F1EB; color:#33373B; font-size:12.5px; font-weight:800; text-align:center; padding:10px 0 9px; border-bottom:1px solid #E4E1DA; border-right:1px solid #EFECE6; box-sizing:border-box; letter-spacing:-.1px; }
+.tt-dayhead:last-child{ border-right:none; }
+.tt-corner{ position:sticky; left:0; z-index:5; border-right:1px solid #E4E1DA; font-size:11.5px; color:#6E767D; }
+.tt-gutter{ position:sticky; left:0; z-index:3; background:#fff; border-right:1px solid #E4E1DA; box-sizing:border-box; }
+.tt-hour{ position:absolute; right:5px; font-size:10px; font-weight:700; color:#8B9197; font-variant-numeric:tabular-nums; white-space:nowrap; transform:translateY(2px); }
+.tt-col{ position:relative; box-sizing:border-box; border-right:1px solid #EFECE6; }
+.tt-col:last-child{ border-right:none; }
+.tt-block{ position:absolute; box-sizing:border-box; border-radius:8px; border:1px solid transparent; padding:3px 4px; text-align:left; cursor:pointer; overflow:hidden; display:flex; flex-direction:column; gap:0; font-family:inherit; line-height:1.15; transition:filter .12s; }
+.tt-block:active{ filter:brightness(.96); }
+.tt-block:focus-visible{ outline:2px solid var(--green); outline-offset:1px; }
+.tb-title{ font-size:10.5px; font-weight:800; color:#2B2E33; letter-spacing:-.3px; line-height:1.15; word-break:keep-all; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.tb-time{ font-size:8px; font-weight:700; color:rgba(45,50,55,.62); font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.1px; line-height:1.15; margin-top:1px; }
+.tt-block.tiny .tb-title{ -webkit-line-clamp:1; }
+.tt-block.short{ padding:2px 4px; justify-content:center; }
+.tt-block.short .tb-time{ display:none; }
+.tt-block.short .tb-title{ -webkit-line-clamp:1; }
+
 /* ---------- calendar ---------- */
+#viewCal{ padding-top:12px; }
 .cal-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 10px 10px; box-shadow:var(--shadow); }
 .cal-head{ display:flex; align-items:center; justify-content:space-between; padding:0 4px 8px; }
 .cal-head h2{ font-size:16px; font-weight:800; color:var(--ink); margin:0; }
@@ -155,8 +197,9 @@ button{ font-family:inherit; }
 .sheet-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
 .sheet-head h3{ font-size:16.5px; font-weight:800; color:var(--ink); letter-spacing:-.3px; margin:0; }
 .sheet-close{ width:32px; height:32px; border-radius:50%; border:none; background:#F3F4F5; color:#7D858C; font-size:14px; font-weight:800; cursor:pointer; flex:none; }
-.sheet-date{ font-size:12px; font-weight:800; color:var(--green); margin-bottom:10px; }
+.sheet-date{ font-size:12px; font-weight:800; color:var(--green); margin-bottom:8px; }
 .sheet-desc{ font-size:12.5px; color:var(--muted); font-weight:600; line-height:1.55; margin:2px 0 12px; }
+.edit-note{ font-size:11.5px; font-weight:700; color:#7A6A52; background:#FBF7EF; border:1px solid #F0E6D4; border-radius:10px; padding:8px 10px; margin:0 0 6px; line-height:1.5; }
 .field-label{ display:block; font-size:11.5px; font-weight:800; color:#4B5157; margin:12px 0 6px; }
 .text-input,.time-input{ width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:12px; padding:12px; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); background:#FAFAF9; outline:none; transition:border-color .15s, box-shadow .15s; }
 .text-input:focus,.time-input:focus{ border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(45,90,61,.12); }
@@ -183,6 +226,8 @@ button{ font-family:inherit; }
 .day-opt.selected .do-wd{ color:var(--green); }
 .day-opt.source{ background:#FAFAF9; border-style:dashed; border-color:var(--line-2); cursor:default; opacity:.9; }
 .day-opt.source .do-wd{ color:var(--amber-txt); font-size:9px; }
+.tpl-day-opt{ padding:9px 0; }
+.tpl-day-opt.selected .do-d{ color:var(--green); }
 .warn-note{ font-size:11px; color:var(--faint); font-weight:600; background:#FAFAF9; border-radius:10px; padding:8px 10px; margin-bottom:2px; line-height:1.5; }
 .tool-options{ display:flex; flex-direction:column; gap:8px; }
 .tool-opt{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:14px; padding:11px 12px; cursor:pointer; font-size:14px; font-weight:800; color:var(--ink); transition:.15s; }
@@ -206,6 +251,12 @@ button{ font-family:inherit; }
 .print-points{ list-style:none; margin:0 0 4px; padding:0; display:flex; flex-direction:column; gap:6px; }
 .print-points li{ font-size:12px; font-weight:700; color:#5C6268; background:#FAFAF9; border:1px solid var(--line-soft); border-radius:10px; padding:8px 10px; display:flex; gap:7px; align-items:center; }
 
+/* ---------- preview modal ---------- */
+.preview-sheet{ padding-bottom:14px; }
+.prev-stage{ background:#EFECE6; border-radius:12px; padding:8px; overflow:hidden; margin:2px 0 12px; }
+.prev-paper{ position:relative; overflow:hidden; margin:0 auto; border-radius:4px; background:#fff; box-shadow:0 2px 10px rgba(20,24,28,.14); padding:14px 12px 16px; box-sizing:border-box; }
+.prev-paper .print-page{ transform-origin: top left; box-shadow:none; }
+
 /* ---------- focus timer ---------- */
 .timer-sheet{ text-align:center; }
 .timer-subj{ display:flex; justify-content:center; margin:2px 0 6px; font-size:11.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -228,43 +279,64 @@ button{ font-family:inherit; }
 .credit{ text-align:center; font-size:11px; color:var(--faint); font-weight:700; line-height:1.7; padding:20px 0 8px; }
 .credit .credit-brand{ font-weight:800; color:var(--muted); }
 
-/* ---------- print sheet ---------- */
+/* ---------- A4 worksheet (print & preview) ---------- */
 #printSheet{ display:none; }
+.print-page{ width:190mm; margin:0 auto; font-family:var(--font); color:#1F2023; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.print-head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1.6pt solid #1F2023; padding-bottom:2.5mm; margin-bottom:3.2mm; }
+.print-kicker{ font-size:8pt; color:#2D5A3D; font-weight:800; letter-spacing:.4px; }
+.print-head h1{ font-size:17pt; color:#1F2023; font-weight:800; margin:1mm 0; letter-spacing:-.3px; white-space:normal; }
+.print-range{ font-size:9pt; color:#4B5157; font-weight:700; }
+.print-name{ font-size:9.5pt; color:#33373B; font-weight:800; white-space:nowrap; }
+.print-name .line{ display:inline-block; width:26mm; border-bottom:1px solid #7D858C; margin-left:1.5mm; }
+.print-grid{ display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.print-day{ border:1px solid #D5D8DC; border-radius:2.5mm; overflow:hidden; break-inside:avoid; }
+.print-day-head{ display:flex; align-items:center; gap:2mm; background:#EEF4EF; padding:1.4mm 2.2mm; border-bottom:1px solid #D5D8DC; }
+.print-day.sun .print-day-head{ background:#FBF3E2; }
+.print-day.sat .print-day-head{ background:#F1F6F1; }
+.pd-name{ width:5.5mm; height:5.5mm; border-radius:1.5mm; background:#2D5A3D; color:#fff; font-size:8pt; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; }
+.print-day.sun .pd-name{ background:#C98A1F; }
+.pd-date{ font-size:8.5pt; font-weight:800; color:#1F2023; }
+.pd-count{ margin-left:auto; font-size:7.5pt; color:#7D858C; font-weight:700; }
+.print-items{ list-style:none; margin:0; padding:1mm 2.2mm 1.5mm; }
+.print-items li{ display:flex; align-items:center; gap:1.4mm; font-size:8.5pt; padding:1.15mm 0; border-bottom:1px dashed #E5E7EB; }
+.print-items li:last-child{ border-bottom:none; }
+.pbox{ width:3.4mm; height:3.4mm; border:1px solid #7D858C; border-radius:.8mm; flex:none; }
+.pdot{ width:2.2mm; height:2.2mm; border-radius:50%; border:.3mm solid #D5D8DC; flex:none; display:inline-block; }
+.ptime{ font-size:7pt; color:#7D858C; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; }
+.ptitle{ font-weight:800; color:#1F2023; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pdur{ font-size:7pt; color:#2D5A3D; font-weight:800; white-space:nowrap; }
+.print-empty{ font-size:8pt; color:#A2A8AE; padding:2.4mm 2.2mm; font-weight:600; }
+.print-note{ border:1px dashed #A2A8AE; padding:2.2mm 2.6mm; }
+.print-note h4{ font-size:8.5pt; color:#1F2023; margin:0 0 1.8mm; }
+.print-note .wline{ border-bottom:1px solid #D5D8DC; height:5.6mm; }
+.print-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:2.6mm; padding-top:1.8mm; border-top:1px solid #D5D8DC; font-size:7.5pt; color:#7D858C; font-weight:700; }
+/* weekly timetable worksheet */
+.pw-grid{ display:grid; grid-template-columns:12mm repeat(7, 1fr); border:1px solid #D8D5CF; border-radius:2.6mm; overflow:hidden; background:#fff; }
+.pw-corner,.pw-head{ background:#F4F1EB; color:#33373B; font-size:8.5pt; font-weight:800; text-align:center; padding:2mm 0 1.8mm; border-bottom:1px solid #D8D5CF; border-right:1px solid #E8E5DF; box-sizing:border-box; }
+.pw-head:last-child{ border-right:none; }
+.pw-corner{ font-size:7.6pt; color:#6E767D; }
+.pw-gutter{ position:relative; border-right:1px solid #E8E5DF; box-sizing:border-box; }
+.pw-hour{ position:absolute; right:1.6mm; font-size:6.6pt; font-weight:700; color:#8B9197; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pw-col{ position:relative; box-sizing:border-box; border-right:1px solid #EFECE6; }
+.pw-col:last-child{ border-right:none; }
+.pw-hline{ position:absolute; left:0; right:0; height:1px; background:#E8E5DF; }
+.pw-hline.half{ background:#F2EFEA; }
+.pw-block{ position:absolute; box-sizing:border-box; border-radius:2.2mm; border:.3mm solid #D9D6D0; padding:.7mm 1.2mm; overflow:hidden; }
+.pw-title{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:2.75mm; font-weight:800; color:#2B2E33; letter-spacing:-.02em; line-height:1.16; word-break:keep-all; overflow-wrap:anywhere; }
+.pw-time{ display:block; font-size:2.15mm; font-weight:700; color:#5B6168; line-height:1.16; margin-top:.2mm; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pw-block.tiny .pw-title{ -webkit-line-clamp:1; }
+.pw-block.short{ padding:.5mm 1.2mm; }
+.pw-block.short .pw-time{ display:none; }
+.pw-block.short .pw-title{ -webkit-line-clamp:1; }
+
 @media print{
   @page{ size:A4 portrait; margin:10mm; }
   html,body{ background:#fff !important; }
   body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #app,.toast,.sheet-backdrop,.confetti-piece{ display:none !important; }
-  #printSheet{ display:block !important; font-family:var(--font); color:#1F2023; }
-  .print-page{ width:190mm; margin:0 auto; }
-  .print-head{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1.6pt solid #1F2023; padding-bottom:2.5mm; margin-bottom:3.2mm; }
-  .print-kicker{ font-size:8pt; color:#2D5A3D; font-weight:800; letter-spacing:.4px; }
-  .print-head h1{ font-size:17pt; color:#1F2023; font-weight:800; margin:1mm 0; letter-spacing:-.3px; white-space:normal; }
-  .print-range{ font-size:9pt; color:#4B5157; font-weight:700; }
-  .print-name{ font-size:9.5pt; color:#33373B; font-weight:800; white-space:nowrap; }
-  .print-name .line{ display:inline-block; width:26mm; border-bottom:1px solid #7D858C; margin-left:1.5mm; }
-  .print-grid{ display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
-  .print-day{ border:1px solid #D5D8DC; border-radius:2.5mm; overflow:hidden; break-inside:avoid; }
-  .print-day-head{ display:flex; align-items:center; gap:2mm; background:#EEF4EF; padding:1.4mm 2.2mm; border-bottom:1px solid #D5D8DC; }
-  .print-day.sun .print-day-head{ background:#FBF3E2; }
-  .pd-name{ width:5.5mm; height:5.5mm; border-radius:1.5mm; background:#2D5A3D; color:#fff; font-size:8pt; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; }
-  .print-day.sun .pd-name{ background:#C98A1F; }
-  .pd-date{ font-size:8.5pt; font-weight:800; color:#1F2023; }
-  .pd-count{ margin-left:auto; font-size:7.5pt; color:#7D858C; font-weight:700; }
-  .print-items{ list-style:none; margin:0; padding:1mm 2.2mm 1.5mm; }
-  .print-items li{ display:flex; align-items:center; gap:1.4mm; font-size:8.5pt; padding:1.15mm 0; border-bottom:1px dashed #E5E7EB; }
-  .print-items li:last-child{ border-bottom:none; }
-  .pbox{ width:3.4mm; height:3.4mm; border:1px solid #7D858C; border-radius:.8mm; flex:none; }
-  .ptime{ font-size:7pt; color:#7D858C; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; }
-  .ptitle{ font-weight:800; color:#1F2023; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .pdur{ font-size:7pt; color:#2D5A3D; font-weight:800; white-space:nowrap; }
-  .print-empty{ font-size:8pt; color:#A2A8AE; padding:2.4mm 2.2mm; font-weight:600; }
-  .print-note{ border:1px dashed #A2A8AE; padding:2.2mm 2.6mm; }
-  .print-note h4{ font-size:8.5pt; color:#1F2023; margin:0 0 1.8mm; }
-  .print-note .wline{ border-bottom:1px solid #D5D8DC; height:5.6mm; }
-  .print-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:2.6mm; padding-top:1.8mm; border-top:1px solid #D5D8DC; font-size:7.5pt; color:#7D858C; font-weight:700; }
+  #printSheet{ display:block !important; }
 }
-@media (max-width:360px){
+@media (max-width:370px){
   #dateLabel{ font-size:17px; }
   .appbar-right{ gap:5px; }
   .icon-btn{ width:31px; height:31px; border-radius:9px; }
@@ -274,35 +346,42 @@ button{ font-family:inherit; }
   .card-title{ font-size:14.5px; }
   .plan-card{ padding:14px 13px; gap:11px; }
   .detail-list li .ddur{ display:none; }
+  .tpl-card{ padding:15px 12px 13px; }
+  .tpl-head h2{ font-size:18px; }
+  .tpl-act{ font-size:10.5px; padding:10px 3px; letter-spacing:-.4px; }
+  .tpl-add{ font-size:12px; padding:9px 11px; }
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <header class="appbar">
-    <label class="date-pick" id="btnDatePick" aria-label="날짜 선택">
-      <span id="dateLabel">12월 18일 금요일</span>
-      <input type="date" id="dateInput" aria-label="날짜 고르기" tabindex="-1">
-    </label>
-    <div class="appbar-right">
-      <button type="button" class="icon-btn" id="btnCalToggle" aria-label="달력 보기" aria-pressed="false" title="달력">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>
-      </button>
-      <button type="button" class="icon-btn" id="btnPrint" aria-label="인쇄 · PDF 저장" title="인쇄 · PDF">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v5.5H7z"/></svg>
-      </button>
-      <button type="button" class="icon-btn" id="btnAdd" aria-label="일정 추가" title="일정 추가">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
-      </button>
-      <button type="button" class="icon-btn" id="btnTools" aria-label="더보기 (샘플·복사·인쇄)" aria-haspopup="dialog" title="더보기">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg>
-      </button>
-    </div>
-  </header>
+  <nav class="tab-nav" id="tabNav" role="tablist" aria-label="시간표 메뉴">
+    <button type="button" class="tab-btn active" id="tabPlan" data-tab="plan" role="tab" aria-selected="true" aria-controls="viewPlan">오늘의 공부</button>
+    <button type="button" class="tab-btn" id="tabTemplate" data-tab="template" role="tab" aria-selected="false" aria-controls="viewTemplate" tabindex="-1">기본 시간표</button>
+    <button type="button" class="tab-btn" id="tabCal" data-tab="cal" role="tab" aria-selected="false" aria-controls="viewCal" tabindex="-1">실천 기록</button>
+  </nav>
 
   <main>
-    <!-- ============ 시간표 탭 ============ -->
-    <section id="viewPlan">
+    <!-- ============ 오늘의 공부 탭 ============ -->
+    <section id="viewPlan" role="tabpanel" aria-labelledby="tabPlan">
+      <header class="appbar">
+        <label class="date-pick" id="btnDatePick" aria-label="날짜 선택">
+          <span id="dateLabel">12월 18일 금요일</span>
+          <input type="date" id="dateInput" aria-label="날짜 고르기" tabindex="-1">
+        </label>
+        <div class="appbar-right">
+          <button type="button" class="icon-btn" id="btnPrint" aria-label="인쇄 · PDF 저장" title="인쇄 · PDF">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v5.5H7z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btnAdd" aria-label="일정 추가" title="일정 추가">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btnTools" aria-label="더보기 (샘플·복사·인쇄)" aria-haspopup="dialog" title="더보기">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg>
+          </button>
+        </div>
+      </header>
+
       <div class="week-strip" id="weekStrip" aria-label="이번 주 요일"></div>
 
       <div class="summary" id="summaryBar">
@@ -332,8 +411,30 @@ button{ font-family:inherit; }
       </div>
     </section>
 
-    <!-- ============ 달력 탭 ============ -->
-    <section id="viewCal" hidden>
+    <!-- ============ 기본 시간표 탭 ============ -->
+    <section id="viewTemplate" role="tabpanel" aria-labelledby="tabTemplate" hidden>
+      <div class="tpl-card">
+        <div class="tpl-head">
+          <div>
+            <h2>나의 기본 시간표</h2>
+            <div class="tpl-sub">나의 플래너 · 겨울방학</div>
+          </div>
+          <button type="button" class="tpl-add" id="tplAdd">＋ 공부 추가</button>
+        </div>
+        <p class="tpl-guide">한 번 등록하면 매주 반복돼요. 빈 칸은 나의 자유 시간이에요.</p>
+        <div class="tpl-actions">
+          <button type="button" class="tpl-act" id="tplPrevWeek">주간 시간표 미리보기 / PDF</button>
+          <button type="button" class="tpl-act" id="tplPrevList">일주일 체크리스트 미리보기</button>
+        </div>
+        <div class="tpl-empty" id="tplEmpty" hidden>아직 등록한 공부가 없어요.<br><b>＋ 공부 추가</b>로 첫 공부를 넣어 보세요.</div>
+        <div class="tt-wrap" id="ttWrap">
+          <div class="tt-grid" id="ttGrid" aria-label="기본 시간표 격자"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 실천 기록 탭 ============ -->
+    <section id="viewCal" role="tabpanel" aria-labelledby="tabCal" hidden>
       <div class="cal-card">
         <div class="cal-head">
           <button type="button" class="cal-arrow" id="calPrev" aria-label="이전 달">‹</button>
@@ -375,9 +476,9 @@ button{ font-family:inherit; }
     </div>
     <p class="sheet-desc">시간표를 바꾸거나 예쁘게 뽑아 보세요.</p>
     <div class="tool-options">
-      <button type="button" class="tool-opt" id="toolsSample"><span class="to-ico" aria-hidden="true">✨</span><span class="to-txt">샘플 불러오기<span class="to-sub">초등 저학년 · 고학년 · 빈 시간표</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
-      <button type="button" class="tool-opt" id="toolsCopy"><span class="to-ico" aria-hidden="true">📋</span><span class="to-txt">다른 요일 복사<span class="to-sub">이 날 시간표를 이번 주 다른 요일에</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
-      <button type="button" class="tool-opt" id="toolsPrint"><span class="to-ico" aria-hidden="true">🖨️</span><span class="to-txt">인쇄 · PDF<span class="to-sub">A4 한 장 주간 시간표 &amp; 체크리스트</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="tool-opt" id="toolsSample"><span class="to-ico" aria-hidden="true">✨</span><span class="to-txt">샘플 불러오기<span class="to-sub">기본 시간표에 채우기 · 초등 저학년 · 고학년 · 빈 시간표</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="tool-opt" id="toolsCopy"><span class="to-ico" aria-hidden="true">📋</span><span class="to-txt">다른 요일 복사<span class="to-sub">이 날 시간표를 이번 주 다른 날에 (이 날만 따로)</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="tool-opt" id="toolsPrint"><span class="to-ico" aria-hidden="true">🖨️</span><span class="to-txt">인쇄 · PDF<span class="to-sub">A4 한 장 이번 주 시간표 &amp; 체크리스트</span></span><span class="to-arrow" aria-hidden="true">›</span></button>
     </div>
     <div class="sheet-btns">
       <button type="button" class="btn ghost" id="toolsCancel">닫기</button>
@@ -385,7 +486,7 @@ button{ font-family:inherit; }
   </div>
 </div>
 
-<!-- ============ 일정 추가/수정 시트 ============ -->
+<!-- ============ 일정 추가/수정 시트 (오늘의 공부 · 기본 시간표 공용) ============ -->
 <div class="sheet-backdrop" id="editBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
     <div class="sheet-handle"></div>
@@ -394,6 +495,12 @@ button{ font-family:inherit; }
       <button type="button" class="sheet-close" id="editClose" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-date" id="editDateLabel"></div>
+    <p class="edit-note" id="editNote" hidden></p>
+
+    <div id="editDayWrap" hidden>
+      <label class="field-label">요일 (매주 반복)</label>
+      <div class="day-picker" id="editDayPicker"></div>
+    </div>
 
     <label class="field-label" for="editTitleInput">공부 내용</label>
     <input id="editTitleInput" class="text-input" type="text" maxlength="40" placeholder="예: 수학 문제집 p12~15" autocomplete="off">
@@ -421,6 +528,7 @@ button{ font-family:inherit; }
     <div class="sheet-btns">
       <button type="button" class="btn primary big" id="editSave">저장하기</button>
       <button type="button" class="btn timer-btn big" id="editTimer" hidden>⏱ 집중 타이머 시작</button>
+      <button type="button" class="btn timer-btn big" id="editCopy" hidden>📋 다른 요일에 복사</button>
       <div class="row2">
         <button type="button" class="btn ghost" id="editCancel">취소</button>
         <button type="button" class="btn danger" id="editDelete" hidden>이 일정 삭제</button>
@@ -429,7 +537,7 @@ button{ font-family:inherit; }
   </div>
 </div>
 
-<!-- ============ 다른 요일 복사 시트 ============ -->
+<!-- ============ 다른 요일 복사 시트 (날짜별 · 기본 시간표 요일별 공용) ============ -->
 <div class="sheet-backdrop" id="copyBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
     <div class="sheet-handle"></div>
@@ -444,7 +552,7 @@ button{ font-family:inherit; }
       <button type="button" class="qchip" id="copyClear">선택 해제</button>
     </div>
     <div class="day-picker" id="copyDays"></div>
-    <p class="warn-note">선택한 날의 기존 시간표는 이 내용으로 바뀌어요. (완료 체크는 새로 시작)</p>
+    <p class="warn-note" id="copyWarn">선택한 날의 기존 시간표는 이 내용으로 바뀌어요. (완료 체크는 새로 시작)</p>
     <div class="sheet-btns">
       <button type="button" class="btn primary big" id="copyApply">복사하기</button>
       <button type="button" class="btn ghost" id="copyCancel">취소</button>
@@ -469,7 +577,7 @@ button{ font-family:inherit; }
   </div>
 </div>
 
-<!-- ============ 인쇄 시트 ============ -->
+<!-- ============ 인쇄 시트 (이번 주 실제 시간표) ============ -->
 <div class="sheet-backdrop" id="printBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="printTitle">
     <div class="sheet-handle"></div>
@@ -486,6 +594,23 @@ button{ font-family:inherit; }
     <div class="sheet-btns">
       <button type="button" class="btn primary big" id="printGo">🖨️ 인쇄 창 열기 / PDF 저장</button>
       <button type="button" class="btn ghost" id="printCancel">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 주간 시간표 / 일주일 체크리스트 미리보기 시트 ============ -->
+<div class="sheet-backdrop" id="previewBackdrop" hidden>
+  <div class="sheet preview-sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="previewTitle">주간 시간표 미리보기</h3>
+      <button type="button" class="sheet-close" id="previewCloseX" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-desc" id="previewDesc"></p>
+    <div class="prev-stage" id="prevStage"><div class="prev-paper" id="prevPaper"></div></div>
+    <div class="sheet-btns">
+      <button type="button" class="btn primary big" id="previewPrint">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn ghost" id="previewClose">닫기</button>
     </div>
   </div>
 </div>
@@ -536,20 +661,34 @@ button{ font-family:inherit; }
 
 /* ------------------------------------------------ constants */
 var STORAGE_KEY = 'melli_winter_timetable_v2';
+var STATE_VER = 3;
 var DAY_NAMES = ['일','월','화','수','목','금','토'];
 var DAY_FULL = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+var WEEK_ORDER = [1,2,3,4,5,6,0];
+var HOUR_H = 66;
+
+var PASTELS = [
+  { bg:'#EDE9FE', bd:'#DCD5FB' },  /* lavender */
+  { bg:'#DCFCE7', bd:'#BFEFD0' },  /* mint */
+  { bg:'#DBEAFE', bd:'#C2DBFB' },  /* sky */
+  { bg:'#FEF3C7', bd:'#F6E2A2' },  /* amber */
+  { bg:'#FCE7F3', bd:'#F5CBE0' },  /* pink */
+  { bg:'#F5EADB', bd:'#E7D5BC' }   /* beige */
+];
 
 var SAMPLE_DEFS = {
   low: {
     name:'초등 저학년 방학 루틴', grades:'1~3학년 추천', emoji:'🌱',
     items:[
       { title:'국어 낱말 & 받아쓰기', start:'09:00', end:'09:40' },
-      { title:'수학 문제집 p12~15',  start:'09:50', end:'10:30' },
-      { title:'영어 파닉스 & 단어',  start:'10:50', end:'11:20' },
+      { title:'수학 문제집 p12~15',  start:'10:00', end:'10:40' },
+      { title:'영어 파닉스 & 단어',  start:'11:00', end:'11:30' },
       { title:'책 읽고 독서록 쓰기', start:'13:00', end:'13:40' },
       { title:'오늘 배운 것 복습',   start:'15:00', end:'15:30' },
       { title:'줄넘기 & 스트레칭',   start:'19:00', end:'19:30' }
-    ]
+    ],
+    sat:[ { title:'한 주 복습 & 밀린 숙제', start:'09:00', end:'12:00' } ],
+    sun:[]
   },
   high: {
     name:'초등 고학년 방학 루틴', grades:'4~6학년 추천', emoji:'🚀',
@@ -561,11 +700,13 @@ var SAMPLE_DEFS = {
       { title:'과학·사회 예습',      start:'14:20', end:'15:00' },
       { title:'줄넘기 & 스트레칭',   start:'16:00', end:'16:30' },
       { title:'오늘 복습 & 과제 확인', start:'19:00', end:'20:00' }
-    ]
+    ],
+    sat:[ { title:'밀린 문제집 & 오답 정리', start:'09:00', end:'12:30' } ],
+    sun:[]
   },
   empty: {
     name:'빈 시간표', grades:'직접 처음부터 계획하기', emoji:'🧹',
-    items:[]
+    items:[], sat:[], sun:[]
   }
 };
 
@@ -616,6 +757,11 @@ function sorted(items){
            String(a.end || '').localeCompare(String(b.end || ''));
   });
 }
+function pastelFor(title){
+  var h = 0, s = String(title || '');
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return PASTELS[h % PASTELS.length];
+}
 
 /* ------------------------------------------------ state */
 var TODAY = startOfDay(new Date());
@@ -624,26 +770,24 @@ var activeTab = 'plan';
 var calYear = selectedDate.getFullYear();
 var calMonth = selectedDate.getMonth();
 
-var state = loadState();
-if (!state) {
-  state = { version: 2, schedules: {}, ui: {} };
-  state.schedules[dateKey(TODAY)] = instanceFromDef(SAMPLE_DEFS.low);
-  saveState();
+function emptyTemplates(){
+  return { '0':[], '1':[], '2':[], '3':[], '4':[], '5':[], '6':[] };
 }
-if (!state.ui || typeof state.ui !== 'object') state.ui = {};
-Object.keys(state.schedules).forEach(function(k){
-  if (!Array.isArray(state.schedules[k])) delete state.schedules[k];
-});
-// 아주 첫 방문인데 저장소가 비어 있으면(예: 키만 있고 schedules가 빈 경우) 샘플 1회 채움
-if (Object.keys(state.schedules).length === 0 && !state.ui.seenSample) {
-  state.schedules[dateKey(TODAY)] = instanceFromDef(SAMPLE_DEFS.low);
-  state.ui.seenSample = true;
-  saveState();
-} else if (!state.ui.seenSample) {
-  state.ui.seenSample = true;
-  saveState();
+function cloneTemplateItems(items){
+  return (items || []).map(function(it){ return { id: uid(), title: it.title, start: it.start, end: it.end }; });
 }
-
+function fillTemplates(st, def){
+  var t = emptyTemplates();
+  for (var d = 1; d <= 5; d++) t[String(d)] = cloneTemplateItems(def.items);
+  t['6'] = cloneTemplateItems(def.sat || []);
+  t['0'] = cloneTemplateItems(def.sun || []);
+  st.templates = t;
+}
+function freshState(){
+  var s = { version: STATE_VER, templates: emptyTemplates(), schedules: {}, skipped: {}, templateSince: dateKey(TODAY), ui: { seenSample: true } };
+  fillTemplates(s, SAMPLE_DEFS.low);
+  return s;
+}
 function loadState(){
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
@@ -653,21 +797,82 @@ function loadState(){
     return s;
   } catch (e) { return null; }
 }
+function normalizeState(s){
+  s.version = STATE_VER;
+  if (!s.templates || typeof s.templates !== 'object') s.templates = emptyTemplates();
+  var base = emptyTemplates();
+  Object.keys(base).forEach(function(k){ if (!Array.isArray(s.templates[k])) s.templates[k] = []; });
+  if (!s.schedules || typeof s.schedules !== 'object') s.schedules = {};
+  if (!s.skipped || typeof s.skipped !== 'object') s.skipped = {};
+  if (!s.templateSince) s.templateSince = dateKey(TODAY);
+  if (!s.ui || typeof s.ui !== 'object') s.ui = {};
+  Object.keys(s.schedules).forEach(function(k){
+    if (!Array.isArray(s.schedules[k])) { delete s.schedules[k]; return; }
+    s.schedules[k].forEach(function(it){
+      if (it.tid === undefined) it.tid = null;
+      if (it.local === undefined) it.local = !it.tid;
+      it.done = !!it.done;
+    });
+  });
+  Object.keys(s.skipped).forEach(function(k){
+    if (!Array.isArray(s.skipped[k])) s.skipped[k] = [];
+  });
+  return s;
+}
+var state = loadState();
+if (!state) {
+  state = freshState();
+  saveState();
+} else {
+  normalizeState(state);
+  if (!state.ui.seenSample) {
+    fillTemplates(state, SAMPLE_DEFS.low);
+    state.schedules = {};
+    state.skipped = {};
+    state.templateSince = dateKey(TODAY);
+    state.ui.seenSample = true;
+    saveState();
+  }
+}
 function saveState(){
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
-function instanceFromDef(def){
-  var out = [];
-  def.items.forEach(function(it){
-    out.push({ id: uid(), title: it.title, start: it.start, end: it.end, done: false });
+
+/* ------------------------------------------------ templates & effective dates */
+function tplFor(dow){ return state.templates[String(dow)] || []; }
+function templateOn(d){ return dateKey(d) >= (state.templateSince || '0000-00-00'); }
+function allTplEmpty(){
+  return WEEK_ORDER.every(function(dow){ return tplFor(dow).length === 0; });
+}
+function ensureDate(d){
+  var k = dateKey(d);
+  var useTpl = templateOn(d);
+  var tpl = useTpl ? tplFor(d.getDay()) : [];
+  var arr = Array.isArray(state.schedules[k]) ? state.schedules[k] : [];
+  arr = arr.filter(function(it){ return !it.tid || tpl.some(function(t){ return t.id === it.tid; }); });
+  var skipped = (state.skipped && state.skipped[k]) || [];
+  tpl.forEach(function(t){
+    var ex = arr.find(function(it){ return it.tid === t.id; });
+    if (ex) {
+      if (!ex.local) { ex.title = t.title; ex.start = t.start; ex.end = t.end; }
+    } else if (skipped.indexOf(t.id) === -1) {
+      arr.push({ id: uid(), tid: t.id, title: t.title, start: t.start, end: t.end, done: false, local: false });
+    }
   });
-  return sorted(out);
+  state.schedules[k] = sorted(arr);
+  return state.schedules[k];
 }
-function getItems(d){
-  var arr = state.schedules[dateKey(d)];
-  return Array.isArray(arr) ? arr : [];
-}
+function getItems(d){ return ensureDate(d); }
 function selKey(){ return dateKey(selectedDate); }
+/* calendar/preview probe: only materialize when a template applies or the date already has saved items */
+function probeDayItems(d){
+  var k = dateKey(d);
+  var tplOn = templateOn(d) && tplFor(d.getDay()).length > 0;
+  var saved = state.schedules[k];
+  var hasSaved = Array.isArray(saved) && saved.length > 0;
+  if (!tplOn && !hasSaved) return [];
+  return ensureDate(d);
+}
 
 /* ------------------------------------------------ toast & confetti */
 var toastTimer = null;
@@ -699,10 +904,6 @@ function burstConfetti(){
 function updateDateLabel(){
   $('dateLabel').textContent = fmtDateKo(selectedDate);
   $('dateInput').value = dateKey(selectedDate);
-}
-
-function renderDateNav(){
-  updateDateLabel();
 }
 
 function renderWeekStrip(){
@@ -762,10 +963,100 @@ function renderPlanList(){
 }
 
 function renderPlanAll(){
-  renderDateNav();
+  updateDateLabel();
   renderWeekStrip();
   renderSummary();
   renderPlanList();
+}
+
+/* ------------------------------------------------ render: template grid */
+function computeRange(){
+  var minS = Infinity, maxE = -Infinity;
+  WEEK_ORDER.forEach(function(dow){
+    tplFor(dow).forEach(function(it){
+      var a = toMin(it.start), b = toMin(it.end);
+      if (!isNaN(a) && !isNaN(b) && b > a) { minS = Math.min(minS, a); maxE = Math.max(maxE, b); }
+    });
+  });
+  if (minS === Infinity) return { startH: 9, endH: 18 };
+  var startH = Math.max(0, Math.floor(minS / 60));
+  var endH = Math.min(24, Math.ceil(maxE / 60));
+  if (endH - startH < 4) endH = Math.min(24, startH + 4);
+  return { startH: startH, endH: endH };
+}
+
+function layoutBlocks(items){
+  var list = sorted(items).map(function(it){
+    return { it: it, s: toMin(it.start), e: toMin(it.end), lane: 0, lanes: 1 };
+  }).filter(function(x){ return !isNaN(x.s) && !isNaN(x.e) && x.e > x.s; });
+  var laneEnds = [];
+  list.forEach(function(x){
+    var placed = false;
+    for (var i = 0; i < laneEnds.length; i++) {
+      if (laneEnds[i] <= x.s) { x.lane = i; laneEnds[i] = x.e; placed = true; break; }
+    }
+    if (!placed) { x.lane = laneEnds.length; laneEnds.push(x.e); }
+  });
+  list.forEach(function(x){
+    var n = x.lane + 1;
+    list.forEach(function(y){
+      if (y !== x && y.s < x.e && x.s < y.e) n = Math.max(n, y.lane + 1);
+    });
+    x.lanes = n;
+  });
+  return list;
+}
+
+function blocksHTML(dow, mode, range, hourH){
+  var items = tplFor(dow);
+  var startMin = range.startH * 60;
+  var pxpm = hourH / 60;
+  return layoutBlocks(items).map(function(x){
+    var it = x.it;
+    var top = (x.s - startMin) * pxpm;
+    var h = (x.e - x.s) * pxpm - 2;
+    var p = pastelFor(it.title);
+    var pos = x.lanes > 1
+      ? 'left:calc(' + (100 * x.lane / x.lanes).toFixed(2) + '% + 2px);width:calc(' + (100 / x.lanes).toFixed(2) + '% - 3px);'
+      : 'left:2px;right:2px;';
+    var sizeCls = h < 28 ? ' short' : (h < 40 ? ' tiny' : '');
+    var style = 'top:' + top.toFixed(2) + 'px;height:' + h.toFixed(2) + 'px;' + pos +
+      'background:' + p.bg + ';border-color:' + p.bd + ';';
+    if (mode === 'screen') {
+      return '<button type="button" class="tt-block' + sizeCls + '" data-dow="' + dow + '" data-id="' + it.id +
+        '" style="' + style + '" aria-label="' + esc(it.title) + ' ' + it.start + '부터 ' + it.end + ' 수정">' +
+        '<span class="tb-title">' + esc(it.title) + '</span>' +
+        '<span class="tb-time">' + it.start + '~' + it.end + '</span></button>';
+    }
+    return '<div class="pw-block' + sizeCls + '" style="' + style + '">' +
+      '<span class="pw-title">' + esc(it.title) + '</span>' +
+      '<span class="pw-time">' + it.start + '~' + it.end + '</span></div>';
+  }).join('');
+}
+
+function renderTemplate(){
+  $('tplEmpty').hidden = !allTplEmpty();
+  var r = computeRange();
+  var hourH = HOUR_H;
+  var hours = r.endH - r.startH;
+  var totalH = hours * hourH;
+  var half = hourH / 2;
+  var lines = 'repeating-linear-gradient(to bottom, #E8E5DF 0, #E8E5DF 1px, transparent 1px, transparent ' + hourH + 'px),' +
+              'repeating-linear-gradient(to bottom, #F4F2EE 0, #F4F2EE 1px, transparent 1px, transparent ' + half + 'px)';
+  var html = '<div class="tt-corner">시간</div>';
+  WEEK_ORDER.forEach(function(dow){
+    html += '<div class="tt-dayhead" data-dow="' + dow + '">' + DAY_NAMES[dow] + '</div>';
+  });
+  html += '<div class="tt-gutter" style="height:' + totalH + 'px">';
+  for (var h = r.startH; h < r.endH; h++) {
+    html += '<span class="tt-hour" style="top:' + ((h - r.startH) * hourH) + 'px">' + pad2(h) + ':00</span>';
+  }
+  html += '</div>';
+  WEEK_ORDER.forEach(function(dow){
+    html += '<div class="tt-col" data-dow="' + dow + '" style="height:' + totalH + 'px;background-image:' + lines + '">' +
+      blocksHTML(dow, 'screen', r, hourH) + '</div>';
+  });
+  $('ttGrid').innerHTML = html;
 }
 
 /* ------------------------------------------------ render: calendar view */
@@ -784,7 +1075,7 @@ function renderCalendar(){
     }
     var d = new Date(calYear, calMonth, dayNum);
     var key = dateKey(d);
-    var items = state.schedules[key] || [];
+    var items = probeDayItems(d);
     var total = items.length;
     var done = items.filter(function(x){ return x.done; }).length;
     var badge = '<span class="cd-badge absent">0%</span>';
@@ -806,7 +1097,8 @@ function renderCalendar(){
 
   var planned = 0, full = 0, sumPct = 0;
   for (var dn = 1; dn <= daysInMonth; dn++) {
-    var arr = state.schedules[dateKey(new Date(calYear, calMonth, dn))] || [];
+    var d2 = new Date(calYear, calMonth, dn);
+    var arr = probeDayItems(d2);
     if (arr.length) {
       planned++;
       var dnDone = arr.filter(function(x){ return x.done; }).length;
@@ -832,7 +1124,7 @@ function renderCalDetail(){
   var pct = total ? Math.round(done / total * 100) : 0;
   var body;
   if (!items.length) {
-    body = '<div class="detail-empty">이 날은 아직 계획이 없어요 🌤️<br>시간표 탭에서 첫 계획을 세워 보세요.</div>';
+    body = '<div class="detail-empty">이 날은 아직 계획이 없어요 🌤️<br>기본 시간표에 공부를 넣거나 ＋ 버튼으로 계획을 세워 보세요.</div>';
   } else {
     body = '<ul class="detail-list">' + items.map(function(it){
       return '<li class="' + (it.done ? 'ok' : '') + '"><span class="dcheck">' + (it.done ? '✓' : '') +
@@ -844,30 +1136,32 @@ function renderCalDetail(){
     '<div class="detail-head"><div><div class="detail-date">' + fmtDateKo(d) + '</div>' +
     '<div class="detail-sub">' + (total ? done + ' / ' + total + '개 완료 · 실천율 ' + pct + '%' : '계획 없음') +
     '</div></div><button type="button" class="btn small primary" id="detailGo">' +
-    (total ? '시간표 보기 →' : '계획 세우기 →') + '</button></div>' + body;
+    (total ? '오늘의 공부 보기 →' : '계획 세우기 →') + '</button></div>' + body;
   $('detailGo').addEventListener('click', function(){ switchTab('plan'); });
 }
 
+/* ------------------------------------------------ tabs & refresh */
 function switchTab(tab){
+  if (tab !== 'plan' && tab !== 'template' && tab !== 'cal') tab = 'plan';
   activeTab = tab;
-  var isCal = tab === 'cal';
-  $('btnCalToggle').classList.toggle('active', isCal);
-  $('btnCalToggle').setAttribute('aria-pressed', isCal ? 'true' : 'false');
-  $('btnCalToggle').setAttribute('aria-label', isCal ? '시간표 보기' : '달력 보기');
-  $('btnCalToggle').title = isCal ? '시간표' : '달력';
-  $('viewPlan').hidden = isCal;
-  $('viewCal').hidden = !isCal;
-  $('btnAdd').hidden = isCal;
-  $('btnTools').hidden = isCal;
-  $('btnPrint').hidden = isCal;
-  if (isCal) {
-    calYear = selectedDate.getFullYear();
-    calMonth = selectedDate.getMonth();
-    renderCalendar();
-  } else {
-    renderPlanAll();
-  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function(b){
+    var on = b.getAttribute('data-tab') === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  $('viewPlan').hidden = tab !== 'plan';
+  $('viewTemplate').hidden = tab !== 'template';
+  $('viewCal').hidden = tab !== 'cal';
+  if (tab === 'plan') renderPlanAll();
+  else if (tab === 'template') renderTemplate();
+  else { calYear = selectedDate.getFullYear(); calMonth = selectedDate.getMonth(); renderCalendar(); }
   window.scrollTo(0, 0);
+}
+function refreshActiveView(){
+  if (activeTab === 'plan') renderPlanAll();
+  else if (activeTab === 'template') renderTemplate();
+  else renderCalendar();
 }
 
 /* ------------------------------------------------ sheets */
@@ -884,7 +1178,7 @@ function closeSheet(id){
 }
 function closeAllSheets(){
   stopTimerSilent();
-  ['toolsBackdrop','editBackdrop','copyBackdrop','sampleBackdrop','printBackdrop','timerBackdrop'].forEach(function(id){ $(id).hidden = true; });
+  ['toolsBackdrop','editBackdrop','copyBackdrop','sampleBackdrop','printBackdrop','previewBackdrop','timerBackdrop'].forEach(function(id){ $(id).hidden = true; });
   document.body.classList.remove('no-scroll');
 }
 
@@ -908,32 +1202,65 @@ function toggleDone(id){
   }
 }
 
-/* ------------------------------------------------ edit sheet */
+/* ------------------------------------------------ edit sheet (date mode + template mode) */
+var editMode = 'date';
 var editingId = null;
+var editOrigDow = null;
+var editDow = null;
 var deleteArmed = false;
 var deleteTimer = null;
 
-function openEdit(id){
-  editingId = id || null;
+function editDeleteLabel(){ return editMode === 'template' ? '이 공부 삭제' : '이 일정 삭제'; }
+function resetDeleteBtn(){
   deleteArmed = false;
   clearTimeout(deleteTimer);
   var delBtn = $('editDelete');
   delBtn.classList.remove('armed');
-  delBtn.textContent = '이 일정 삭제';
+  delBtn.textContent = editDeleteLabel();
+}
+
+function renderDayPicker(){
+  $('editDayPicker').innerHTML = WEEK_ORDER.map(function(dow){
+    var on = dow === editDow;
+    return '<button type="button" class="day-opt tpl-day-opt' + (on ? ' selected' : '') + '" data-dow="' + dow +
+      '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="do-d">' + DAY_NAMES[dow] + '</span></button>';
+  }).join('');
+  if (editMode === 'template' && editDow != null) {
+    $('editDateLabel').textContent = '매주 반복되는 기본 시간표 · 매주 ' + DAY_FULL[editDow];
+  }
+}
+
+function openEdit(id){
+  editMode = 'date';
+  editingId = id || null;
+  resetDeleteBtn();
   $('editTitle').textContent = editingId ? '일정 수정' : '일정 추가';
   $('editDateLabel').textContent = fmtDateKo(selectedDate) + ' 시간표';
   $('editError').hidden = true;
+  $('editDayWrap').hidden = true;
+  $('editCopy').hidden = true;
   var items = sorted(getItems(selectedDate));
   var target = null;
   if (editingId) target = items.find(function(x){ return x.id === editingId; }) || null;
+  var note = $('editNote');
   if (target) {
     $('editTitleInput').value = target.title;
     $('editStart').value = target.start;
     $('editEnd').value = target.end;
-    delBtn.hidden = false;
+    $('editDelete').hidden = false;
     $('editTimer').hidden = false;
+    if (target.tid && !target.local) {
+      note.textContent = '기본 시간표와 연결된 공부예요. 여기서 고치면 이 날만 바뀌어요.';
+      note.hidden = false;
+    } else if (target.tid && target.local) {
+      note.textContent = '이 날만 따로 바꾼 공부예요. (기본 시간표는 그대로예요)';
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
   } else {
     editingId = null;
+    note.hidden = true;
     $('editTitleInput').value = '';
     var startMin = 9 * 60;
     if (items.length) {
@@ -944,9 +1271,55 @@ function openEdit(id){
     var endMin = Math.min(startMin + 40, 1439);
     $('editStart').value = fromMin(startMin);
     $('editEnd').value = fromMin(endMin);
-    delBtn.hidden = true;
+    $('editDelete').hidden = true;
     $('editTimer').hidden = true;
   }
+  updateEditDuration();
+  openSheet('editBackdrop');
+  setTimeout(function(){
+    try { $('editTitleInput').focus({ preventScroll: true }); } catch (e) {}
+  }, 260);
+}
+
+function openTplEdit(dow, id){
+  editMode = 'template';
+  editingId = id || null;
+  editOrigDow = dow;
+  editDow = dow;
+  resetDeleteBtn();
+  $('editTitle').textContent = editingId ? '기본 시간표 수정' : '공부 추가';
+  $('editDateLabel').textContent = '매주 반복되는 기본 시간표';
+  $('editError').hidden = true;
+  $('editDayWrap').hidden = false;
+  $('editTimer').hidden = true;
+  var target = null;
+  if (editingId) target = tplFor(dow).find(function(x){ return x.id === editingId; }) || null;
+  var note = $('editNote');
+  if (target) {
+    $('editTitleInput').value = target.title;
+    $('editStart').value = target.start;
+    $('editEnd').value = target.end;
+    $('editDelete').hidden = false;
+    $('editCopy').hidden = false;
+    note.textContent = '저장하면 매주 ' + DAY_FULL[dow] + '마다 반복돼요. 요일을 바꾸면 그 요일로 옮겨져요.';
+    note.hidden = false;
+  } else {
+    editingId = null;
+    $('editTitleInput').value = '';
+    var items = sorted(tplFor(dow));
+    var startMin = 9 * 60;
+    if (items.length) {
+      var e = toMin(items[items.length - 1].end);
+      if (!isNaN(e)) startMin = Math.min(e + 10, 1430);
+    }
+    $('editStart').value = fromMin(startMin);
+    $('editEnd').value = fromMin(Math.min(startMin + 40, 1439));
+    $('editDelete').hidden = true;
+    $('editCopy').hidden = true;
+    note.textContent = '한 번 등록하면 매주 ' + DAY_FULL[dow] + '마다 반복돼요.';
+    note.hidden = false;
+  }
+  renderDayPicker();
   updateEditDuration();
   openSheet('editBackdrop');
   setTimeout(function(){
@@ -963,6 +1336,38 @@ function updateEditDuration(){
   });
 }
 
+function saveTemplateEdit(title, start, end){
+  var wasEmpty = allTplEmpty();
+  var wasNew = !editingId;
+  var targetDow = editDow;
+  if (editingId) {
+    var arr = tplFor(editOrigDow).slice();
+    var idx = arr.findIndex(function(x){ return x.id === editingId; });
+    if (idx >= 0) {
+      if (targetDow === editOrigDow) {
+        arr[idx].title = title; arr[idx].start = start; arr[idx].end = end;
+        state.templates[String(editOrigDow)] = sorted(arr);
+      } else {
+        arr.splice(idx, 1);
+        state.templates[String(editOrigDow)] = sorted(arr);
+        var dest = (state.templates[String(targetDow)] || []).slice();
+        dest.push({ id: uid(), title: title, start: start, end: end });
+        state.templates[String(targetDow)] = sorted(dest);
+      }
+    }
+  } else {
+    var list = (state.templates[String(targetDow)] || []).slice();
+    list.push({ id: uid(), title: title, start: start, end: end });
+    state.templates[String(targetDow)] = sorted(list);
+  }
+  if (wasEmpty) state.templateSince = dateKey(TODAY);
+  saveState();
+  closeSheet('editBackdrop');
+  renderTemplate();
+  toast(wasNew ? '기본 시간표에 추가했어요 ✨ 매주 ' + DAY_FULL[targetDow] + '에 반복돼요'
+               : '기본 시간표를 수정했어요 ✏️');
+}
+
 function saveEdit(){
   var title = $('editTitleInput').value.trim();
   var start = $('editStart').value, end = $('editEnd').value;
@@ -977,20 +1382,37 @@ function saveEdit(){
   if (isNaN(a) || isNaN(b)) { fail('시작과 종료 시간을 모두 골라 주세요.', $('editStart')); return; }
   if (b <= a) { fail('종료 시간은 시작 시간보다 늦어야 해요.', $('editEnd')); return; }
   err.hidden = true;
+  if (editMode === 'template') { saveTemplateEdit(title, start, end); return; }
+
   var key = selKey();
   var arr = Array.isArray(state.schedules[key]) ? state.schedules[key] : [];
   var wasEditing = !!editingId;
   if (editingId) {
     var it = arr.find(function(x){ return x.id === editingId; });
-    if (it) { it.title = title; it.start = start; it.end = end; }
+    if (it) {
+      it.title = title; it.start = start; it.end = end;
+      if (it.tid) it.local = true;
+    }
   } else {
-    arr.push({ id: uid(), title: title, start: start, end: end, done: false });
+    arr.push({ id: uid(), tid: null, title: title, start: start, end: end, done: false, local: true });
   }
   state.schedules[key] = sorted(arr);
   saveState();
   closeSheet('editBackdrop');
   renderPlanAll();
   toast(wasEditing ? '일정을 수정했어요 ✏️' : '일정을 추가했어요 ✨');
+}
+
+function deleteTplEdit(){
+  var arr = tplFor(editOrigDow).filter(function(x){ return x.id !== editingId; });
+  state.templates[String(editOrigDow)] = sorted(arr);
+  Object.keys(state.skipped || {}).forEach(function(k){
+    state.skipped[k] = (state.skipped[k] || []).filter(function(id){ return id !== editingId; });
+  });
+  saveState();
+  closeSheet('editBackdrop');
+  renderTemplate();
+  toast('기본 시간표에서 삭제했어요 (매주 반복에서 빠져요)');
 }
 
 function deleteEdit(){
@@ -1004,34 +1426,78 @@ function deleteEdit(){
     deleteTimer = setTimeout(function(){
       deleteArmed = false;
       delBtn.classList.remove('armed');
-      delBtn.textContent = '이 일정 삭제';
+      delBtn.textContent = editDeleteLabel();
     }, 3200);
     return;
   }
+  if (editMode === 'template') { deleteTplEdit(); return; }
   var key = selKey();
-  state.schedules[key] = sorted((state.schedules[key] || []).filter(function(x){ return x.id !== editingId; }));
+  var arr = state.schedules[key] || [];
+  var target = arr.find(function(x){ return x.id === editingId; });
+  var wasTemplate = !!(target && target.tid);
+  if (wasTemplate) {
+    state.skipped[key] = (state.skipped[key] || []).concat([target.tid]);
+  }
+  state.schedules[key] = sorted(arr.filter(function(x){ return x.id !== editingId; }));
   saveState();
   closeSheet('editBackdrop');
   renderPlanAll();
-  toast('일정을 삭제했어요');
+  toast(wasTemplate ? '이 날에서만 뺐어요 (기본 시간표에는 그대로)' : '일정을 삭제했어요');
 }
 
-/* ------------------------------------------------ copy sheet */
+/* ------------------------------------------------ copy sheet (date mode + template mode) */
+var copyMode = 'date';
 var copySelected = {};
+var copyTpl = null;
 
 function openCopy(){
+  copyMode = 'date';
+  copyTpl = null;
   var srcItems = getItems(selectedDate);
   copySelected = {};
+  $('copyTitle').textContent = '📋 다른 요일에 복사';
   $('copyDesc').textContent = srcItems.length
-    ? fmtShortKo(selectedDate) + '의 시간표 ' + srcItems.length + '개를 선택한 날에 그대로 복사해요.'
+    ? fmtShortKo(selectedDate) + '의 시간표 ' + srcItems.length + '개를 선택한 날에 그대로 복사해요. (그 날만 따로 바뀌어요)'
     : '복사할 일정이 없어요. 먼저 이 날의 계획을 추가해 주세요.';
+  $('copyWarn').textContent = '선택한 날의 기존 시간표는 이 내용으로 바뀌어요. (완료 체크는 새로 시작)';
   renderCopyDays();
+  openSheet('copyBackdrop');
+}
+
+function openTplCopy(dow, id){
+  var it = tplFor(dow).find(function(x){ return x.id === id; });
+  if (!it) return;
+  copyMode = 'template';
+  copyTpl = { dow: dow, id: id };
+  copySelected = {};
+  $('copyTitle').textContent = '📋 다른 요일에 복사';
+  $('copyDesc').textContent = '"' + it.title + '" (' + it.start + '~' + it.end + ') 공부를 매주 반복할 요일을 골라요.';
+  $('copyWarn').textContent = '같은 공부가 이미 있는 요일에는 두 번 넣지 않아요.';
+  renderCopyDays();
+  closeSheet('editBackdrop');
   openSheet('copyBackdrop');
 }
 
 function copyWeekDays(){ return weekDates(selectedDate); }
 
 function renderCopyDays(){
+  if (copyMode === 'template' && copyTpl) {
+    $('copyDays').innerHTML = WEEK_ORDER.map(function(dow){
+      var isSrc = dow === copyTpl.dow;
+      var sel = !!copySelected[String(dow)];
+      var cls = ['day-opt'];
+      if (sel) cls.push('selected');
+      if (isSrc) cls.push('source');
+      return '<button type="button" class="' + cls.join(' ') + '" data-dow="' + dow + '"' +
+        (isSrc ? ' disabled' : '') + ' aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        '<span class="do-wd">' + (isSrc ? '원본' : '매주') + '</span>' +
+        '<span class="do-d">' + DAY_NAMES[dow] + '</span></button>';
+    }).join('');
+    var n = Object.keys(copySelected).length;
+    $('copyApply').textContent = n ? '선택한 ' + n + '일에 복사하기' : '복사할 요일을 골라 주세요';
+    $('copyApply').disabled = !n;
+    return;
+  }
   var days = copyWeekDays();
   var srcKey = selKey();
   $('copyDays').innerHTML = days.map(function(d){
@@ -1046,16 +1512,25 @@ function renderCopyDays(){
       '<span class="do-wd">' + (isSrc ? '원본' : DAY_NAMES[d.getDay()]) + '</span>' +
       '<span class="do-d">' + d.getDate() + '일</span></button>';
   }).join('');
-  var n = Object.keys(copySelected).length;
+  var n2 = Object.keys(copySelected).length;
   var srcItems = getItems(selectedDate);
-  $('copyApply').textContent = n ? '선택한 ' + n + '일에 복사하기' : '복사할 날을 골라 주세요';
-  $('copyApply').disabled = !n || !srcItems.length;
+  $('copyApply').textContent = n2 ? '선택한 ' + n2 + '일에 복사하기' : '복사할 날을 골라 주세요';
+  $('copyApply').disabled = !n2 || !srcItems.length;
 }
 
 function copyQuickSelect(kind){
+  copySelected = {};
+  if (copyMode === 'template' && copyTpl) {
+    WEEK_ORDER.forEach(function(dow){
+      if (dow === copyTpl.dow) return;
+      if (kind === 'weekday' && dow >= 1 && dow <= 5) copySelected[String(dow)] = true;
+      if (kind === 'all') copySelected[String(dow)] = true;
+    });
+    renderCopyDays();
+    return;
+  }
   var days = copyWeekDays();
   var srcKey = selKey();
-  copySelected = {};
   days.forEach(function(d){
     var key = dateKey(d);
     if (key === srcKey) return;
@@ -1067,12 +1542,34 @@ function copyQuickSelect(kind){
 }
 
 function applyCopy(){
+  if (copyMode === 'template' && copyTpl) {
+    var src = tplFor(copyTpl.dow).find(function(x){ return x.id === copyTpl.id; });
+    if (!src) return;
+    var dows = Object.keys(copySelected);
+    if (!dows.length) return;
+    var wasEmpty = allTplEmpty();
+    var added = 0;
+    dows.forEach(function(d){
+      var arr = (state.templates[d] || []).slice();
+      var dup = arr.some(function(x){ return x.title === src.title && x.start === src.start && x.end === src.end; });
+      if (!dup) { arr.push({ id: uid(), title: src.title, start: src.start, end: src.end }); added++; }
+      state.templates[d] = sorted(arr);
+    });
+    if (wasEmpty && added) state.templateSince = dateKey(TODAY);
+    saveState();
+    closeSheet('copyBackdrop');
+    renderTemplate();
+    toast(added ? added + '개 요일에 복사했어요 ✨' : '이미 같은 공부가 있는 요일이에요');
+    return;
+  }
   var srcItems = getItems(selectedDate);
   var keys = Object.keys(copySelected);
   if (!srcItems.length || !keys.length) return;
   keys.forEach(function(k){
+    var d = parseKey(k);
+    state.skipped[k] = tplFor(d.getDay()).map(function(t){ return t.id; });
     state.schedules[k] = sorted(srcItems.map(function(it){
-      return { id: uid(), title: it.title, start: it.start, end: it.end, done: false };
+      return { id: uid(), tid: null, title: it.title, start: it.start, end: it.end, done: false, local: true };
     }));
   });
   saveState();
@@ -1087,7 +1584,7 @@ var sampleChoice = 'low';
 function openSample(){
   sampleChoice = 'low';
   renderSampleOptions();
-  $('sampleDesc').textContent = fmtShortKo(selectedDate) + '에 적용돼요. 지금 시간표는 선택한 샘플로 바뀌어요.';
+  $('sampleDesc').textContent = '기본 시간표(매주 반복)에 적용돼요. 월~금 루틴과 토요일 보충 공부가 한 번에 채워지고, 오늘의 공부에도 바로 나타나요.';
   openSheet('sampleBackdrop');
 }
 
@@ -1097,9 +1594,9 @@ function renderSampleOptions(){
     var def = SAMPLE_DEFS[k];
     var items = def.items;
     var totalMin = items.reduce(function(s, it){ return s + (toMin(it.end) - toMin(it.start)); }, 0);
-    var meta = k === 'empty' ? def.grades : def.grades + ' · ' + items.length + '개 · ' + fmtDur(totalMin);
+    var meta = k === 'empty' ? def.grades : def.grades + ' · 하루 ' + items.length + '개 · ' + fmtDur(totalMin);
     var preview = k === 'empty'
-      ? '이 날의 모든 일정을 지워요'
+      ? '기본 시간표를 모두 비워요'
       : items.slice(0, 3).map(function(i){ return i.title; }).join(' · ') + (items.length > 3 ? ' …' : '');
     return '<button type="button" class="sample-opt so-' + k + (k === sampleChoice ? ' selected' : '') +
       '" data-sample="' + k + '" aria-pressed="' + (k === sampleChoice ? 'true' : 'false') + '">' +
@@ -1112,23 +1609,17 @@ function renderSampleOptions(){
 
 function applySample(){
   var def = SAMPLE_DEFS[sampleChoice];
-  var key = selKey();
-  if (sampleChoice === 'empty') {
-    state.schedules[key] = [];
-    saveState();
-    closeSheet('sampleBackdrop');
-    renderPlanAll();
-    toast('시간표를 비웠어요. 새로 짜 볼까요? ✨');
-    return;
-  }
-  state.schedules[key] = instanceFromDef(def);
+  fillTemplates(state, def);
+  state.schedules = {};
+  state.skipped = {};
+  state.templateSince = dateKey(TODAY);
   saveState();
   closeSheet('sampleBackdrop');
-  renderPlanAll();
-  toast(def.name + '을 불러왔어요 ✨');
+  refreshActiveView();
+  toast(sampleChoice === 'empty' ? '시간표를 비웠어요. 기본 시간표에서 새로 짜 볼까요? ✨' : def.name + '을 기본 시간표에 불러왔어요 ✨');
 }
 
-/* ------------------------------------------------ print */
+/* ------------------------------------------------ print (이번 주 실제 시간표) */
 function buildPrintSheet(){
   var days = weekDates(selectedDate);
   var a = days[0], b = days[6];
@@ -1155,9 +1646,7 @@ function buildPrintSheet(){
       '<span class="pd-count">' + done + ' / ' + items.length + '개</span></div>' + lis + '</div>';
   }).join('');
   var weekPct = weekTotal ? Math.round(weekDone / weekTotal * 100) : 0;
-  var rangeText = a.getFullYear() + '년 ' + fmtShortKo(a) + ' (' + DAY_NAMES[a.getDay()] + ') ~ ' +
-    (a.getFullYear() !== b.getFullYear() ? b.getFullYear() + '년 ' : '') +
-    fmtShortKo(b) + ' (' + DAY_NAMES[b.getDay()] + ')';
+  var rangeText = weekRangeText();
   $('printSheet').innerHTML = '<div class="print-page">' +
     '<div class="print-head"><div>' +
       '<div class="print-kicker">✏️ 초등 겨울방학 자기주도 학습</div>' +
@@ -1187,6 +1676,110 @@ function openPrint(){
   buildPrintSheet();
   $('printRange').textContent = weekRangeText();
   openSheet('printBackdrop');
+}
+
+/* ------------------------------------------------ template worksheet builders */
+function buildWeekPrintPage(){
+  var r = computeRange();
+  var hours = r.endH - r.startH;
+  var PH = hours <= 12 ? 64 : (hours <= 15 ? 54 : (hours <= 18 ? 44 : 32));
+  var totalH = hours * PH;
+  var totalMin = 0;
+  WEEK_ORDER.forEach(function(dow){
+    tplFor(dow).forEach(function(it){ totalMin += itemMinutes(it); });
+  });
+  var lines = '';
+  for (var y = PH; y < totalH; y += PH) lines += '<span class="pw-hline" style="top:' + y + 'px"></span>';
+  for (var y2 = PH / 2; y2 < totalH; y2 += PH) lines += '<span class="pw-hline half" style="top:' + y2 + 'px"></span>';
+  var html = '<div class="print-page pw-page">' +
+    '<div class="print-head"><div>' +
+      '<div class="print-kicker">✏️ 초등 겨울방학 자기주도 학습</div>' +
+      '<h1>주간 시간표</h1>' +
+      '<div class="print-range">나의 기본 시간표 · 겨울방학 · 매주 반복</div></div>' +
+      '<div class="print-name">이름 <span class="line"></span></div></div>' +
+    '<div class="pw-grid">';
+  html += '<div class="pw-corner">시간</div>';
+  WEEK_ORDER.forEach(function(dow){ html += '<div class="pw-head">' + DAY_NAMES[dow] + '</div>'; });
+  html += '<div class="pw-gutter" style="height:' + totalH + 'px">' + lines;
+  for (var h = r.startH; h < r.endH; h++) {
+    html += '<span class="pw-hour" style="top:' + ((h - r.startH) * PH) + 'px">' + pad2(h) + ':00</span>';
+  }
+  html += '</div>';
+  WEEK_ORDER.forEach(function(dow){
+    html += '<div class="pw-col" data-dow="' + dow + '" style="height:' + totalH + 'px">' +
+      lines + blocksHTML(dow, 'print', r, PH) + '</div>';
+  });
+  html += '</div>' +
+    '<div class="print-foot"><span>✏️ @melli_play · 소중남매와 함께 크는 이야기</span>' +
+    '<span>일주일 총 공부 시간 ' + fmtDur(totalMin) + '</span></div></div>';
+  return html;
+}
+
+function buildChecklistPrintPage(){
+  var totalMin = 0;
+  var blocks = WEEK_ORDER.map(function(dow){
+    var items = sorted(tplFor(dow));
+    var dayMin = items.reduce(function(s, it){ return s + itemMinutes(it); }, 0);
+    totalMin += dayMin;
+    var lis;
+    if (!items.length) {
+      lis = '<div class="print-empty">자유 시간 · 계획 없음 🌿</div>';
+    } else {
+      lis = '<ul class="print-items">' + items.map(function(it){
+        var p = pastelFor(it.title);
+        return '<li><span class="pbox"></span><span class="pdot" style="background:' + p.bg + ';border-color:' + p.bd +
+          '"></span><span class="ptime">' + it.start + '~' + it.end + '</span><span class="ptitle">' + esc(it.title) +
+          '</span><span class="pdur">' + fmtDur(itemMinutes(it)) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    return '<div class="print-day' + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '') + '">' +
+      '<div class="print-day-head"><span class="pd-name">' + DAY_NAMES[dow] + '</span>' +
+      '<span class="pd-date">매주 ' + DAY_NAMES[dow] + '요일</span>' +
+      '<span class="pd-count">' + items.length + '개 · ' + fmtDur(dayMin) + '</span></div>' + lis + '</div>';
+  }).join('');
+  return '<div class="print-page">' +
+    '<div class="print-head"><div>' +
+      '<div class="print-kicker">✏️ 초등 겨울방학 자기주도 학습</div>' +
+      '<h1>일주일 체크리스트</h1>' +
+      '<div class="print-range">나의 기본 시간표 · 겨울방학 · 매주 반복</div></div>' +
+      '<div class="print-name">이름 <span class="line"></span></div></div>' +
+    '<div class="print-grid">' + blocks +
+      '<div class="print-day print-note"><h4>✍️ 이번 주 한 줄 메모</h4>' +
+      '<div class="wline"></div><div class="wline"></div><div class="wline"></div>' +
+      '<h4 style="margin-top:2.4mm">👏 칭찬하고 싶은 점</h4>' +
+      '<div class="wline"></div><div class="wline"></div><div class="wline"></div></div>' +
+    '</div>' +
+    '<div class="print-foot"><span>✏️ @melli_play · 소중남매와 함께 크는 이야기</span>' +
+    '<span>일주일 총 공부 시간 ' + fmtDur(totalMin) + '</span></div></div>';
+}
+
+var previewKind = 'week';
+function buildPreviewPage(kind){ return kind === 'week' ? buildWeekPrintPage() : buildChecklistPrintPage(); }
+
+function fitPreview(){
+  var paper = $('prevPaper');
+  var page = paper.querySelector('.print-page');
+  if (!page) return;
+  var stageW = $('prevStage').clientWidth - 16 - 24;
+  var pw = page.offsetWidth || 718;
+  var scale = Math.min(1, stageW / pw);
+  page.style.transform = 'scale(' + scale.toFixed(4) + ')';
+  paper.style.width = Math.round(pw * scale) + 24 + 'px';
+  paper.style.height = Math.round(page.offsetHeight * scale) + 30 + 'px';
+}
+
+function openPreview(kind){
+  previewKind = kind;
+  var html = buildPreviewPage(kind);
+  $('previewTitle').textContent = kind === 'week' ? '주간 시간표 미리보기' : '일주일 체크리스트 미리보기';
+  $('previewDesc').textContent = kind === 'week'
+    ? '매주 반복되는 기본 시간표를 A4 한 장으로 미리 봐요. 아래 버튼으로 바로 인쇄하거나 PDF로 저장할 수 있어요.'
+    : '월~일 일주일 체크리스트를 A4 한 장으로 미리 봐요. 손으로 체크하며 공부해요.';
+  $('prevPaper').innerHTML = html;
+  $('printSheet').innerHTML = html;
+  openSheet('previewBackdrop');
+  fitPreview();
+  setTimeout(fitPreview, 80);
 }
 
 /* ------------------------------------------------ focus timer */
@@ -1299,9 +1892,19 @@ function bindBackdrop(backdropId, onClose){
 function init(){
   renderPlanAll();
 
-  // calendar toggle (single button switches between plan and calendar views)
-  $('btnCalToggle').addEventListener('click', function(){
-    switchTab(activeTab === 'plan' ? 'cal' : 'plan');
+  // 3-tab navigation
+  $('tabNav').addEventListener('click', function(e){
+    var btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    switchTab(btn.getAttribute('data-tab'));
+  });
+  $('tabNav').addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var tabs = ['plan', 'template', 'cal'];
+    var i = tabs.indexOf(activeTab);
+    i = e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i + tabs.length - 1) % tabs.length;
+    switchTab(tabs[i]);
+    try { $(tabs[i] === 'plan' ? 'tabPlan' : (tabs[i] === 'template' ? 'tabTemplate' : 'tabCal')).focus(); } catch (err) {}
   });
 
   // date navigation via native date picker on the date label
@@ -1309,8 +1912,8 @@ function init(){
     var v = $('dateInput').value;
     if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
       selectedDate = parseKey(v);
-      if (activeTab === 'cal') { calYear = selectedDate.getFullYear(); calMonth = selectedDate.getMonth(); renderCalendar(); updateDateLabel(); }
-      else renderPlanAll();
+      if (activeTab === 'plan') renderPlanAll();
+      else if (activeTab === 'cal') { calYear = selectedDate.getFullYear(); calMonth = selectedDate.getMonth(); renderCalendar(); }
     }
   });
 
@@ -1339,7 +1942,17 @@ function init(){
     if (card) openEdit(card.getAttribute('data-id'));
   });
 
-  // top bar actions
+  // template tab actions
+  $('tplAdd').addEventListener('click', function(){ openTplEdit(TODAY.getDay(), null); });
+  $('tplPrevWeek').addEventListener('click', function(){ openPreview('week'); });
+  $('tplPrevList').addEventListener('click', function(){ openPreview('list'); });
+  $('ttGrid').addEventListener('click', function(e){
+    var block = e.target.closest('.tt-block');
+    if (!block) return;
+    openTplEdit(Number(block.getAttribute('data-dow')), block.getAttribute('data-id'));
+  });
+
+  // top bar actions (plan)
   $('btnAdd').addEventListener('click', function(){ openEdit(null); });
   $('btnPrint').addEventListener('click', openPrint);
   $('emptyAdd').addEventListener('click', function(){ openEdit(null); });
@@ -1366,13 +1979,23 @@ function init(){
   });
   $('editStart').addEventListener('input', updateEditDuration);
   $('editEnd').addEventListener('input', updateEditDuration);
+  $('editDayPicker').addEventListener('click', function(e){
+    var b = e.target.closest('.tpl-day-opt');
+    if (!b) return;
+    editDow = Number(b.getAttribute('data-dow'));
+    renderDayPicker();
+  });
   $('editSave').addEventListener('click', saveEdit);
   $('editDelete').addEventListener('click', deleteEdit);
   $('editTimer').addEventListener('click', function(){
-    if (!editingId) return;
+    if (!editingId || editMode !== 'date') return;
     var id = editingId;
     closeSheet('editBackdrop');
     openTimer(id);
+  });
+  $('editCopy').addEventListener('click', function(){
+    if (editMode !== 'template' || !editingId) return;
+    openTplCopy(editOrigDow, editingId);
   });
   $('editCancel').addEventListener('click', function(){ closeSheet('editBackdrop'); });
   $('editClose').addEventListener('click', function(){ closeSheet('editBackdrop'); });
@@ -1385,7 +2008,7 @@ function init(){
   $('copyDays').addEventListener('click', function(e){
     var btn = e.target.closest('.day-opt');
     if (!btn || btn.disabled) return;
-    var k = btn.getAttribute('data-key');
+    var k = copyMode === 'template' ? btn.getAttribute('data-dow') : btn.getAttribute('data-key');
     if (copySelected[k]) delete copySelected[k]; else copySelected[k] = true;
     renderCopyDays();
   });
@@ -1418,6 +2041,19 @@ function init(){
   $('printCancel').addEventListener('click', function(){ closeSheet('printBackdrop'); });
   $('printClose').addEventListener('click', function(){ closeSheet('printBackdrop'); });
   bindBackdrop('printBackdrop', function(){ closeSheet('printBackdrop'); });
+
+  // preview sheet
+  $('previewPrint').addEventListener('click', function(){
+    $('printSheet').innerHTML = buildPreviewPage(previewKind);
+    closeSheet('previewBackdrop');
+    try { window.print(); } catch (e) {}
+  });
+  $('previewClose').addEventListener('click', function(){ closeSheet('previewBackdrop'); });
+  $('previewCloseX').addEventListener('click', function(){ closeSheet('previewBackdrop'); });
+  bindBackdrop('previewBackdrop', function(){ closeSheet('previewBackdrop'); });
+  window.addEventListener('resize', function(){
+    if (!$('previewBackdrop').hidden) fitPreview();
+  });
 
   // timer sheet
   $('timerPause').addEventListener('click', function(){
@@ -1500,12 +2136,15 @@ function init(){
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
     if (!$('timerBackdrop').hidden) { closeTimer(); return; }
+    if (!$('previewBackdrop').hidden) { closeSheet('previewBackdrop'); return; }
     if (!$('toolsBackdrop').hidden) { closeSheet('toolsBackdrop'); return; }
     if (!$('editBackdrop').hidden) { closeSheet('editBackdrop'); return; }
     if (!$('copyBackdrop').hidden) { closeSheet('copyBackdrop'); return; }
     if (!$('sampleBackdrop').hidden) { closeSheet('sampleBackdrop'); return; }
     if (!$('printBackdrop').hidden) { closeSheet('printBackdrop'); return; }
   });
+
+  saveState();
 }
 
 init();
