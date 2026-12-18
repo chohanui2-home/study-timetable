@@ -112,8 +112,13 @@ button{ font-family:inherit; }
 #viewTemplate{ background:var(--cream); margin:0 -16px; padding:14px 16px 18px; }
 .tpl-card{ background:#fff; border:1px solid var(--cream-line); border-radius:18px; padding:17px 14px 15px; box-shadow:var(--shadow); }
 .tpl-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.tpl-head h2{ font-size:20px; font-weight:800; color:var(--ink); margin:0; letter-spacing:-.6px; line-height:1.25; }
-.tpl-sub{ font-size:12px; font-weight:600; color:var(--muted); margin-top:4px; letter-spacing:-.1px; }
+.tpl-titlebox{ flex:1; min-width:0; padding:0; margin:0; background:none; border:none; text-align:left; cursor:pointer; border-radius:10px; }
+.tpl-titlebox:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+.tpl-name-row{ display:flex; align-items:center; gap:6px; min-width:0; }
+.tpl-head h2{ font-size:20px; font-weight:800; color:var(--ink); margin:0; letter-spacing:-.6px; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
+.tpl-pencil{ flex:none; width:22px; height:22px; border-radius:999px; background:var(--green-50); border:1px solid var(--green-100); display:grid; place-items:center; font-size:10.5px; line-height:1; }
+.tpl-titlebox:active h2{ color:var(--green); }
+.tpl-sub{ font-size:12px; font-weight:600; color:var(--muted); margin-top:4px; letter-spacing:-.1px; word-break:keep-all; overflow-wrap:anywhere; }
 .tpl-add{ flex:none; background:#2D5A3D; color:#fff; border:none; border-radius:10px; padding:10px 13px; font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 4px 12px rgba(45,90,61,.2); transition:transform .1s, background .15s; }
 .tpl-add:active{ transform:scale(.97); background:var(--green-deep); }
 .tpl-guide{ font-size:12px; font-weight:600; color:#6E767D; margin:14px 0 12px; line-height:1.5; letter-spacing:-.1px; }
@@ -415,9 +420,12 @@ button{ font-family:inherit; }
     <section id="viewTemplate" role="tabpanel" aria-labelledby="tabTemplate" hidden>
       <div class="tpl-card">
         <div class="tpl-head">
-          <div>
-            <h2>나의 기본 시간표</h2>
-            <div class="tpl-sub">나의 플래너 · 겨울방학</div>
+          <div class="tpl-titlebox" id="tplTitleBox" role="button" tabindex="0" aria-label="시간표 이름 바꾸기" title="눌러서 시간표 이름 바꾸기">
+            <div class="tpl-name-row">
+              <h2 id="tplName">나의 기본 시간표</h2>
+              <span class="tpl-pencil" aria-hidden="true">✏️</span>
+            </div>
+            <div class="tpl-sub" id="tplSub">나의 플래너 · 겨울방학</div>
           </div>
           <button type="button" class="tpl-add" id="tplAdd">＋ 공부 추가</button>
         </div>
@@ -615,6 +623,28 @@ button{ font-family:inherit; }
   </div>
 </div>
 
+<!-- ============ 시간표 이름 · 부제 변경 시트 ============ -->
+<div class="sheet-backdrop" id="nameBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nameSheetTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="nameSheetTitle">✏️ 시간표 이름 바꾸기</h3>
+      <button type="button" class="sheet-close" id="nameClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-desc">이 기기에만 저장돼요. 바꾼 이름과 부제는 기본 시간표와 미리보기 · 인쇄물 위쪽 제목에 그대로 나와요.</p>
+    <label class="field-label" for="nameInput">시간표 이름</label>
+    <input id="nameInput" class="text-input" type="text" maxlength="30" placeholder="예: 가온이의 겨울방학 시간표" autocomplete="off">
+    <label class="field-label" for="subInput">부제</label>
+    <input id="subInput" class="text-input" type="text" maxlength="40" placeholder="예: 초4 겨울방학 · 매일 3시간" autocomplete="off">
+    <div class="form-error" id="nameError" role="alert" hidden></div>
+    <div class="sheet-btns">
+      <button type="button" class="btn primary big" id="nameSave">저장하기</button>
+      <button type="button" class="btn ghost" id="nameReset">기본값으로 되돌리기</button>
+      <button type="button" class="btn text" id="nameCancel">취소</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 집중 타이머 시트 ============ -->
 <div class="sheet-backdrop" id="timerBackdrop" hidden>
   <div class="sheet timer-sheet" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
@@ -662,6 +692,8 @@ button{ font-family:inherit; }
 /* ------------------------------------------------ constants */
 var STORAGE_KEY = 'melli_winter_timetable_v2';
 var STATE_VER = 3;
+var DEFAULT_TITLE = '나의 기본 시간표';
+var DEFAULT_SUBTITLE = '나의 플래너 · 겨울방학';
 var DAY_NAMES = ['일','월','화','수','목','금','토'];
 var DAY_FULL = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
 var WEEK_ORDER = [1,2,3,4,5,6,0];
@@ -784,7 +816,7 @@ function fillTemplates(st, def){
   st.templates = t;
 }
 function freshState(){
-  var s = { version: STATE_VER, templates: emptyTemplates(), schedules: {}, skipped: {}, templateSince: dateKey(TODAY), ui: { seenSample: true } };
+  var s = { version: STATE_VER, templates: emptyTemplates(), schedules: {}, skipped: {}, templateSince: dateKey(TODAY), ui: { seenSample: true, title: DEFAULT_TITLE, subtitle: DEFAULT_SUBTITLE } };
   fillTemplates(s, SAMPLE_DEFS.low);
   return s;
 }
@@ -855,6 +887,8 @@ function normalizeState(s){
   if (!s.skipped || typeof s.skipped !== 'object') s.skipped = {};
   if (!s.templateSince) s.templateSince = dateKey(TODAY);
   if (!s.ui || typeof s.ui !== 'object') s.ui = {};
+  if (typeof s.ui.title !== 'string' || !s.ui.title.trim()) s.ui.title = DEFAULT_TITLE;
+  if (typeof s.ui.subtitle !== 'string') s.ui.subtitle = DEFAULT_SUBTITLE;
   Object.keys(s.schedules).forEach(function(k){
     if (!Array.isArray(s.schedules[k])) { delete s.schedules[k]; return; }
     s.schedules[k].forEach(function(it){
@@ -1083,7 +1117,55 @@ function blocksHTML(dow, mode, range, hourH){
   }).join('');
 }
 
+/* ------------------------------------------------ timetable name & subtitle (per device) */
+function timetableTitle(){
+  return (state && state.ui && typeof state.ui.title === 'string' && state.ui.title.trim()) ? state.ui.title : DEFAULT_TITLE;
+}
+function timetableSubtitle(){
+  return (state && state.ui && typeof state.ui.subtitle === 'string') ? state.ui.subtitle : DEFAULT_SUBTITLE;
+}
+function applyTimetableName(){
+  var title = timetableTitle(), sub = timetableSubtitle();
+  $('tplName').textContent = title;
+  $('tplSub').textContent = sub;
+  $('tplSub').hidden = !sub;
+}
+function openNameSheet(){
+  $('nameInput').value = timetableTitle();
+  $('subInput').value = timetableSubtitle();
+  $('nameError').hidden = true;
+  openSheet('nameBackdrop');
+}
+function saveNameSheet(){
+  var title = $('nameInput').value.replace(/\s+/g, ' ').trim();
+  var sub = $('subInput').value.replace(/\s+/g, ' ').trim();
+  if (!title) {
+    $('nameError').textContent = '시간표 이름을 입력해 주세요.';
+    $('nameError').hidden = false;
+    return;
+  }
+  state.ui.title = title;
+  state.ui.subtitle = sub;
+  saveState();
+  applyTimetableName();
+  closeSheet('nameBackdrop');
+  toast('시간표 이름을 저장했어요 ✏️');
+}
+function resetNameSheet(){
+  state.ui.title = DEFAULT_TITLE;
+  state.ui.subtitle = DEFAULT_SUBTITLE;
+  saveState();
+  applyTimetableName();
+  closeSheet('nameBackdrop');
+  toast('기본 이름으로 되돌렸어요');
+}
+function printRangeLine(docLabel){
+  var sub = timetableSubtitle();
+  return docLabel + (sub ? ' · ' + esc(sub) : '') + ' · 매주 반복';
+}
+
 function renderTemplate(){
+  applyTimetableName();
   $('tplEmpty').hidden = !allTplEmpty();
   var r = computeRange();
   var hourH = HOUR_H;
@@ -1227,7 +1309,7 @@ function closeSheet(id){
 }
 function closeAllSheets(){
   stopTimerSilent();
-  ['toolsBackdrop','editBackdrop','copyBackdrop','sampleBackdrop','printBackdrop','previewBackdrop','timerBackdrop'].forEach(function(id){ $(id).hidden = true; });
+  ['toolsBackdrop','editBackdrop','copyBackdrop','sampleBackdrop','printBackdrop','previewBackdrop','timerBackdrop','nameBackdrop'].forEach(function(id){ $(id).hidden = true; });
   document.body.classList.remove('no-scroll');
 }
 
@@ -1743,8 +1825,8 @@ function buildWeekPrintPage(){
   var html = '<div class="print-page pw-page">' +
     '<div class="print-head"><div>' +
       '<div class="print-kicker">✏️ 초등 겨울방학 자기주도 학습</div>' +
-      '<h1>주간 시간표</h1>' +
-      '<div class="print-range">나의 기본 시간표 · 겨울방학 · 매주 반복</div></div>' +
+      '<h1>' + esc(timetableTitle()) + '</h1>' +
+      '<div class="print-range">' + printRangeLine('주간 시간표') + '</div></div>' +
       '<div class="print-name">이름 <span class="line"></span></div></div>' +
     '<div class="pw-grid">';
   html += '<div class="pw-corner">시간</div>';
@@ -1789,8 +1871,8 @@ function buildChecklistPrintPage(){
   return '<div class="print-page">' +
     '<div class="print-head"><div>' +
       '<div class="print-kicker">✏️ 초등 겨울방학 자기주도 학습</div>' +
-      '<h1>일주일 체크리스트</h1>' +
-      '<div class="print-range">나의 기본 시간표 · 겨울방학 · 매주 반복</div></div>' +
+      '<h1>' + esc(timetableTitle()) + '</h1>' +
+      '<div class="print-range">' + printRangeLine('일주일 체크리스트') + '</div></div>' +
       '<div class="print-name">이름 <span class="line"></span></div></div>' +
     '<div class="print-grid">' + blocks +
       '<div class="print-day print-note"><h4>✍️ 이번 주 한 줄 메모</h4>' +
@@ -1939,6 +2021,7 @@ function bindBackdrop(backdropId, onClose){
 }
 
 function init(){
+  applyTimetableName();
   renderPlanAll();
 
   // 3-tab navigation
@@ -1992,6 +2075,18 @@ function init(){
   });
 
   // template tab actions
+  $('tplTitleBox').addEventListener('click', openNameSheet);
+  $('tplTitleBox').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNameSheet(); }
+  });
+  $('nameSave').addEventListener('click', saveNameSheet);
+  $('nameReset').addEventListener('click', resetNameSheet);
+  $('nameCancel').addEventListener('click', function(){ closeSheet('nameBackdrop'); });
+  $('nameClose').addEventListener('click', function(){ closeSheet('nameBackdrop'); });
+  bindBackdrop('nameBackdrop', function(){ closeSheet('nameBackdrop'); });
+  $('nameInput').addEventListener('input', function(){ $('nameError').hidden = true; });
+  $('nameInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); saveNameSheet(); } });
+  $('subInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); saveNameSheet(); } });
   $('tplAdd').addEventListener('click', function(){ openTplEdit(TODAY.getDay(), null); });
   $('tplPrevWeek').addEventListener('click', function(){ openPreview('week'); });
   $('tplPrevList').addEventListener('click', function(){ openPreview('list'); });
@@ -2185,6 +2280,7 @@ function init(){
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
     if (!$('timerBackdrop').hidden) { closeTimer(); return; }
+    if (!$('nameBackdrop').hidden) { closeSheet('nameBackdrop'); return; }
     if (!$('previewBackdrop').hidden) { closeSheet('previewBackdrop'); return; }
     if (!$('toolsBackdrop').hidden) { closeSheet('toolsBackdrop'); return; }
     if (!$('editBackdrop').hidden) { closeSheet('editBackdrop'); return; }
